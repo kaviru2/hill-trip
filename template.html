@@ -35,7 +35,7 @@ figure img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:b
 figcaption{font-size:.75rem;color:var(--mute)}figcaption a{color:inherit}
 #map{height:62vh;min-height:360px;border-radius:14px;border:1px solid var(--line);z-index:1;margin-top:8px}
 .pin{display:grid;place-items:center;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0008;font-size:15px;width:30px;height:30px}
-.filters{gap:6px}.filters button{min-height:44px;padding:6px 8px;font-size:.8rem}.filters button[aria-pressed=false]{opacity:.5}
+.filters{gap:6px}.filters button{min-height:44px;padding:6px 8px;font-size:.8rem}.filters button[aria-pressed=true]{background:var(--tag);border-color:var(--green)}
 .banner{border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--tag)}.banner.warn{background:var(--warn);color:var(--warnink)}.banner.warn .mute{color:inherit}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:720px;margin:auto;max-height:78vh;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0006;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
 #close{position:sticky;top:0;float:right;min-width:46px;z-index:2}
@@ -192,7 +192,7 @@ function tapPin(c) { // pins closer than a fingertip open a list instead of gues
   const at = m => map.latLngToContainerPoint([m.lat, m.lng]), p = at(c.map);
   const near = D.tabs.flatMap(t => t.cards).filter(x => x.map && map.hasLayer(layers[x.map.kind]) && at(x.map).distanceTo(p) < 26);
   if (near.length < 2) return sheet(c);
-  openSheet(s => { s.append(el('h2', 'Which one?')); near.forEach(x => { const b = el('button', KIND[x.map.kind][0] + ' ' + x.title), r = el('div', '', 'row'); b.onclick = () => sheet(x); r.append(b); s.append(r); }); });
+  openSheet(s => { const h = el('h2', 'Which one?'); h.style.minHeight = '46px'; s.append(h); near.forEach(x => { const b = el('button', KIND[x.map.kind][0] + ' ' + x.title), r = el('div', '', 'row'); b.style.cssText = 'width:100%;text-align:left'; b.onclick = () => sheet(x); r.append(b); s.append(r); }); });
 }
 function makeMap() {
   map = L.map('map');
