@@ -1,5 +1,5 @@
 import { webcrypto as c, randomBytes } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
 
 const { TRIP_PIN, TRIP_DATA } = process.env;
 if (!TRIP_PIN || !TRIP_DATA) throw new Error('TRIP_PIN and TRIP_DATA must be set');
@@ -15,4 +15,5 @@ const html = readFileSync('template.html', 'utf8');
 if (!html.includes('/*PAYLOAD*/null')) throw new Error('payload marker missing');
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html.replace('/*PAYLOAD*/null', () => box));
+for (const d of ['vendor', 'photos']) cpSync(d, 'dist/' + d, { recursive: true });
 console.log('built dist/index.html');
