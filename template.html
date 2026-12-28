@@ -241,7 +241,7 @@ function draw() {
   const v = $('#view'), isMap = current.name === 'Map'; $('#mapview').hidden = !isMap; v.replaceChildren();
   if (isMap) { if (!map) makeMap(); map.invalidateSize(); return; }
   v.append(el('p', current.intro, 'mute'));
-  if (current.name === 'Roads') { liveRoads(v); v.append(el('h2', 'What I found on 23 December')); }
+  if (current.name === 'Roads') { liveRoads(v); v.append(el('h2', 'What I found earlier')); }
   current.cards.forEach(c => { const a = el('article'); fill(a, c, false); v.append(a); });
 }
 function render(d) {
